@@ -1,0 +1,96 @@
+# ==============================================================
+# VisionAI Pro - Configuration File
+# ==============================================================
+
+app:
+  name: "VisionAI Pro"
+  version: "2.0.0"
+  debug: false
+  log_level: "INFO"
+
+camera:
+  device_id: 0
+  width: 1280
+  height: 720
+  fps: 30
+  flip_horizontal: true
+
+product_recognition:
+  enabled: true
+  model: "yolov8n.pt"           # YOLOv8 nano for speed; use yolov8x.pt for accuracy
+  confidence_threshold: 0.45
+  nms_threshold: 0.5
+  max_detections: 20
+  classes: null                  # null = all classes; or list specific ones
+  custom_model_path: null        # path to fine-tuned model
+  database_path: "data/products.json"
+  feature_extractor: "orb"       # orb, sift, surf, akaze
+  match_threshold: 30
+  enable_barcode: true
+  enable_text_ocr: false
+
+gesture_recognition:
+  enabled: true
+  model_complexity: 1            # 0 = lite, 1 = full
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.5
+  max_num_hands: 2
+  gestures:
+    - "thumbs_up"
+    - "thumbs_down"
+    - "peace"
+    - "fist"
+    - "open_palm"
+    - "pointing"
+    - "ok_sign"
+    - "rock"
+    - "call_me"
+    - "pinch"
+  action_mapping:
+    thumbs_up: "confirm"
+    thumbs_down: "reject"
+    peace: "screenshot"
+    fist: "pause"
+    open_palm: "stop"
+    pointing: "select"
+    ok_sign: "approve"
+    pinch: "zoom"
+
+sign_language:
+  enabled: true
+  mode: "asl"                    # asl, bsl, isl
+  model_path: null               # null = use built-in classifier
+  custom_model_path: null
+  min_confidence: 0.6
+  display_word: true
+  word_buffer_size: 20
+  word_timeout_ms: 2000
+  supported_alphabets:
+    asl: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    bsl: "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+visualization:
+  show_fps: true
+  show_landmarks: true
+  show_bounding_boxes: true
+  show_labels: true
+  show_confidence: true
+  theme: "dark"                  # dark, light, neon, cyberpunk
+  font_scale: 0.7
+  line_thickness: 2
+  overlay_alpha: 0.4
+  colors:
+    primary: [0, 255, 136]       # Neon green
+    secondary: [255, 100, 0]     # Orange
+    accent: [0, 200, 255]        # Cyan
+    danger: [0, 0, 255]          # Red (BGR)
+    success: [0, 255, 0]         # Green
+    text: [255, 255, 255]        # White
+    background: [30, 30, 30]     # Dark gray
+
+performance:
+  use_gpu: true
+  threading: true
+  frame_skip: 0                  # Process every Nth frame (0 = no skip)
+  resize_factor: 1.0             # Downscale before processing (1.0 = original)
+  max_fps: 60
